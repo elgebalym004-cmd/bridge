@@ -32,6 +32,7 @@ btn.onclick=()=>{
     callback:r=>{if(!r.access_token)return;token=r.access_token;btn.hidden=true;document.getElementById("msg").textContent="جارٍ قراءة اللوج…";onData?.()}});
   client.requestAccessToken()};
 document.querySelector("header").append(btn);
+document.getElementById("ref").addEventListener("click",e=>{if(!token){e.stopImmediatePropagation();btn.hidden=false;btn.click()}},true);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 })();
 // زر التثبيت والتنبيه على معرف Google
